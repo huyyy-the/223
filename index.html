@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Mid-Autumn Greeting - Thế Huy</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;overflow:hidden;font-family:"Segoe UI",sans-serif;}
+
+  /* 🌕 Nền */
+  body {
+    background: radial-gradient(circle at top, #0a0a2a 0%, #050515 60%, #000 100%);
+    color:#fff;
+  }
+
+  /* 🏮 Intro - Cánh cửa */
+  #intro {
+    position:fixed;width:100%;height:100%;z-index:9999;overflow:hidden;
+    background:#000;
+  }
+  .door {
+    position:absolute;top:0;width:50%;height:100%;
+    background:linear-gradient(to bottom,#442200,#220000);
+    box-shadow:inset 0 0 40px rgba(0,0,0,0.7);
+    transition:transform 2s ease-in-out;
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;color:#ffcc66;text-shadow:0 0 10px #ff9900;
+    font-weight:bold;
+  }
+  #left-door{left:0;border-right:3px solid #663300;}
+  #right-door{right:0;border-left:3px solid #663300;}
+  .door.open-left{transform:translateX(-100%);}
+  .door.open-right{transform:translateX(100%);}
+  .door.close-left{transform:translateX(0);}
+  .door.close-right{transform:translateX(0);}
+
+  /* 💌 Thiệp */
+  #message {
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    text-align:center;opacity:0;transition:opacity 1s ease-in-out;
+  }
+  #message.show{opacity:1;}
+  #message h1 {
+    font-size:48px;color:#ffd700;text-shadow:0 0 20px gold;
+  }
+  #message p {
+    font-size:22px;margin-top:10px;line-height:1.5;color:#ffddaa;
+  }
+  #signature {
+    margin-top:15px;font-size:18px;color:#ccc;font-style:italic;
+    text-align:right;
+  }
+
+  /* 🎆 Main */
+  #main {
+    display:none;position:relative;width:100%;height:100%;
+    background:url("https://i.ibb.co/tx0HTgZ/mid-autumn-night-bg.jpg") no-repeat center/cover;
+  }
+  h1 {
+    font-size:42px;text-shadow:0 0 20px gold;margin-top:25px;
+    animation:glow 2s infinite alternate;text-align:center;
+  }
+  @keyframes glow {
+    from{text-shadow:0 0 10px gold;}
+    to{text-shadow:0 0 25px orange;}
+  }
+  #receiver {
+    text-align:center;font-size:20px;color:#ffddaa;
+  }
+
+  /* 🏮 Đèn lồng */
+  .lantern {
+    position:absolute;bottom:-150px;width:130px;height:160px;
+    animation:flyUp linear infinite;
+    display:flex;align-items:center;justify-content:center;
+  }
+  @keyframes flyUp {
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-110vh);opacity:0;}
+  }
+  .lantern-img img {
+    width:100%;border-radius:50%;border:3px solid gold;
+    box-shadow:0 0 20px rgba(255,215,0,0.8);
+  }
+  .lantern-text {
+    width:120px;height:120px;border-radius:50%;
+    background:radial-gradient(circle,#ff9933,#cc3300);
+    box-shadow:0 0 25px rgba(255,200,0,0.8);
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:5px;
+  }
+  .lantern-text p {font-weight:bold;font-size:14px;color:#fff;text-shadow:0 0 5px #000;}
+
+  /* 🎆 Pháo hoa */
+  .firework {
+    position:absolute;width:6px;height:6px;border-radius:50%;
+    animation:explode 1.2s ease-out forwards;
+  }
+  @keyframes explode {
+    from{transform:scale(0.5);opacity:1;}
+    to{transform:scale(1) translate(var(--dx),var(--dy));opacity:0;}
+  }
+
+  /* 🎵 Nhạc */
+  #music-btn {
+    position:absolute;top:20px;right:20px;
+    padding:8px 14px;border:none;border-radius:10px;
+    background:#fff;color:#000;cursor:pointer;font-weight:bold;
+    box-shadow:0 0 10px rgba(255,255,255,0.5);z-index:20;
+  }
+
+  /* 🩵 Outro text gõ */
+  #outro {
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    display:none;align-items:center;justify-content:center;
+    background:#000;color:#ffd700;font-size:40px;text-shadow:0 0 20px gold;
+    flex-direction:column;z-index:10000;
+  }
+  #outro span {
+    border-right:3px solid #ffd700;
+    white-space:nowrap;overflow:hidden;width:0;
+    animation:typing 4s steps(30,end) forwards;
+  }
+  @keyframes typing {
+    to {width: 100%;}
+  }
+</style>
+</head>
+<body>
+
+<!-- 🏮 Intro -->
+<div id="intro">
+  <div id="left-door" class="door">🌕</div>
+  <div id="right-door" class="door">🌕</div>
+  <div id="message">
+    <h1>Happy Mid-Autumn Festival</h1>
+    <p>Trung Thu là dịp đoàn viên, là thời gian để gửi gắm yêu thương,<br>
+       cầu chúc bạn luôn bình an, vui vẻ và tràn đầy hạnh phúc!</p>
+    <div id="signature">— Thế Huy —</div>
+  </div>
+</div>
+
+<!-- 🎑 Main -->
+<div id="main">
+  <button id="music-btn">🎵 Bật/Tắt Nhạc</button>
+  <h1>🌕 Chúc Mừng Trung Thu 🌕</h1>
+  <p id="receiver">Gửi đến <strong>người thân yêu 💛</strong></p>
+  <div id="lantern-area"></div>
+  <div id="firework-area"></div>
+</div>
+
+<!-- 🎆 Outro -->
+<div id="outro">
+  <span>✨ Happy Mid-Autumn Festival ✨</span>
+</div>
+
+<!-- 🎵 Nhạc nền -->
+<audio id="bg-music" loop>
+  <source src="7077876453022.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* 🔹 Hiệu ứng mở cửa + thiệp */
+const leftDoor=document.getElementById("left-door");
+const rightDoor=document.getElementById("right-door");
+const msg=document.getElementById("message");
+const main=document.getElementById("main");
+const outro=document.getElementById("outro");
+
+setTimeout(()=>msg.classList.add("show"),1000);
+setTimeout(()=>{
+  leftDoor.classList.add("open-left");
+  rightDoor.classList.add("open-right");
+  setTimeout(()=>{
+    document.getElementById("intro").style.display="none";
+    main.style.display="block";
+  },2500);
+},4000);
+
+/* 🔹 Đèn và lời chúc */
+const imgs=["img1.png","img2.png","img3.png","img4.png"];
+const wishes=[
+  "Chúc bạn Trung Thu vui vẻ 🌕",
+  "Luôn tươi cười & hạnh phúc 🌸",
+  "Trăng sáng như lòng bạn 💛",
+  "Bình an & may mắn ✨",
+  "Gắn kết yêu thương 🎑"
+];
+function createLantern(){
+  const l=document.createElement("div");
+  l.className="lantern";
+  l.style.left=Math.random()*(window.innerWidth-130)+"px";
+  l.style.animationDuration=(8+Math.random()*4)+"s";
+  if(Math.random()>0.5){
+    l.classList.add("lantern-img");
+    const img=document.createElement("img");
+    img.src=imgs[Math.floor(Math.random()*imgs.length)];
+    l.appendChild(img);
+  } else {
+    l.classList.add("lantern-text");
+    const p=document.createElement("p");
+    p.textContent=wishes[Math.floor(Math.random()*wishes.length)];
+    l.appendChild(p);
+  }
+  document.getElementById("lantern-area").appendChild(l);
+  setTimeout(()=>l.remove(),12000);
+}
+setInterval(createLantern,1500);
+
+/* 🔹 Pháo hoa */
+function createFirework(x,y){
+  const colors=["red","yellow","orange","cyan","magenta","white"];
+  for(let i=0;i<40;i++){
+    const f=document.createElement("div");
+    f.className="firework";
+    f.style.left=x+"px"; f.style.top=y+"px";
+    f.style.background=colors[Math.floor(Math.random()*colors.length)];
+    const angle=(Math.PI*2*i)/40;
+    f.style.setProperty("--dx",Math.cos(angle)*120+"px");
+    f.style.setProperty("--dy",Math.sin(angle)*120+"px");
+    document.getElementById("firework-area").appendChild(f);
+    setTimeout(()=>f.remove(),1200);
+  }
+}
+document.addEventListener("click",e=>{
+  for(let i=0;i<4;i++){
+    setTimeout(()=>createFirework(e.clientX+(Math.random()*100-50),e.clientY+(Math.random()*100-50)),i*200);
+  }
+});
+
+/* 🎵 Nhạc toggle */
+const music=document.getElementById("bg-music");
+document.getElementById("music-btn").onclick=()=>music.paused?music.play():music.pause();
+
+/* 🔹 Outro sau 20s */
+function startOutro(){
+  main.style.display="none";
+  outro.style.display="flex";
+  leftDoor.classList.remove("open-left");
+  rightDoor.classList.remove("open-right");
+  leftDoor.classList.add("close-left");
+  rightDoor.classList.add("close-right");
+}
+setTimeout(startOutro,20000);
+</script>
+
+</body>
+</html>
